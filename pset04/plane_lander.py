@@ -24,13 +24,43 @@ GRASS_TOP = HEIGHT - GRASS_HEIGHT
 GRASS_RECTANGLE = (0, GRASS_TOP, WIDTH, GRASS_HEIGHT)
 GROUND_LEVEL = HEIGHT - (GRASS_HEIGHT // 2)
 TREE_SPACING = 173
-MAX_PLANE_SPEED = 23
+MAX_PLANE_SPEED = 30
 CRUISING_ALTITUDE = 50
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Plane Landing")
 clock = pygame.time.Clock()
+
+def draw_speedometer():
+    font = pygame.font.SysFont(None, 36)
+
+    # Background box
+    pygame.draw.rect(screen, (0, 0, 0), (10, 10, 180, 60))
+    pygame.draw.rect(screen, (255, 255, 255), (10, 10, 180, 60), 2)
+
+    # Speed text
+    speed_text = font.render(
+        f"Speed: {plane.speed:.1f}", True, (255, 255, 255)
+    )
+    screen.blit(speed_text, (20, 25))
+
+    # Speed bar
+    bar_width = 100
+    bar_height = 12
+    bar_x = 70
+    bar_y = 45
+
+    pygame.draw.rect(
+        screen, (100, 100, 100),
+        (bar_x, bar_y, bar_width, bar_height)
+    )
+
+    fill_width = (plane.speed / MAX_PLANE_SPEED) * bar_width
+    pygame.draw.rect(
+        screen, (0, 255, 0),
+        (bar_x, bar_y, fill_width, bar_height)
+    )
 
 
 @dataclass
@@ -146,6 +176,7 @@ def draw_scene():
         while x < WIDTH:
             draw_tree(x, GRASS_TOP)
             x += TREE_SPACING
+        draw_speedometer()
         plane.draw()
         plane.move()
     clock.tick(60)
@@ -158,9 +189,9 @@ while True:
             pygame.display.quit()
             raise SystemExit
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_DOWN and plane.state == "flying":
-                plane.rotation = -0.2
-                plane.state = "descending"
+            if event.key == pygame.K_DOWN and plane.state in ("flying", "rising"):
+              plane.rotation = -0.2
+              plane.state = "descending"
             elif event.key == pygame.K_UP and plane.state == "descending":
                 plane.rotation = 0.2
                 if plane.y < GROUND_LEVEL - 100:
@@ -172,10 +203,15 @@ while True:
                 plane.state = "down"
             elif event.key == pygame.K_RETURN and plane.state == "down":
                 plane.state = "braking"
-            elif event.key == pygame.K_RIGHT and plane.state == "stopped":
+            elif event.key == pygame.K_RIGHT and plane.state in ("braking", "stopped", "down"):
                 plane.state = "starting"
-            elif event.key == pygame.K_UP and plane.state == "starting" \
-                    and plane.speed == MAX_PLANE_SPEED:
-                plane.rotation = 0.1
-                plane.state = "rising"
+#Added this so plane can reaccelerate before decelerating completely to 0, or allow plane to transition from "braking", "stopped", "down" state to "starting" state.
+            elif event.key == pygame.K_RETURN and plane.state == "starting":
+                plane.state = "braking"
+#Added this so plane can decelerate before reaching maximum speed, or allow plane to transition from "starting" state to "braking" state. 
+            elif event.key == pygame.K_UP:
+                  if plane.state in ("starting", "down","braking") and 18<=plane.speed<=20:
+                   plane.rotation = 0.1
+                   plane.state = "rising"
+#Modified if statement to include "down" and "braking" state and changed speed constraints, so plane can immediately takeoff again after front wheels touch down or after plane has decelerated to speed within acceptable range. 
     draw_scene()
