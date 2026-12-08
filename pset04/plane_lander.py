@@ -24,7 +24,7 @@ GRASS_TOP = HEIGHT - GRASS_HEIGHT
 GRASS_RECTANGLE = (0, GRASS_TOP, WIDTH, GRASS_HEIGHT)
 GROUND_LEVEL = HEIGHT - (GRASS_HEIGHT // 2)
 TREE_SPACING = 173
-MAX_PLANE_SPEED = 30
+MAX_PLANE_SPEED = 40
 CRUISING_ALTITUDE = 50
 
 pygame.init()
@@ -125,7 +125,10 @@ class Plane:
         if self.state != "stopped":
             self.x += self.speed % TREE_SPACING
         if self.state == "flying":
-            pass
+            self.speed += 0.1
+            if self.speed >= MAX_PLANE_SPEED:
+                self.speed = MAX_PLANE_SPEED
+    #Added increase in speed if not already at max speed
         elif self.state == "descending":
             self.y += self.speed * 0.1
             if self.y >= GROUND_LEVEL:
@@ -158,6 +161,10 @@ class Plane:
                 self.y = CRUISING_ALTITUDE
                 self.state = "flying"
                 self.rotation = 0
+            self.speed += 0.1
+            if self.speed >= MAX_PLANE_SPEED:
+                self.speed = MAX_PLANE_SPEED
+#Added gradual increase in speed while rising. 
 
 
 plane = Plane(0, y=CRUISING_ALTITUDE)
