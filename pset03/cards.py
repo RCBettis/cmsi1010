@@ -73,7 +73,7 @@ def poker_classification(hand):
     is_normal_straight = (
         ranks == tuple(range(ranks[0], ranks[0] + 5))
     )
-    is_straight =  is_normal_straight or is_royal_ranks
+    is_straight = is_normal_straight or is_royal_ranks
 
     counts = tuple(sorted(Counter(ranks).values(), reverse=True))
 
