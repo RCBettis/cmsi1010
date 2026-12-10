@@ -1,5 +1,6 @@
 from collections import Counter
 
+
 def third_element(t):
     """
     If t is a tuple with at least three elements, return the third
@@ -60,7 +61,7 @@ def contains_duplicates(a):
     if not isinstance(a, list):
         raise TypeError("a is not a list.")
     return len(set(a)) < len(a)
-       
+
 
 def is_superset(a, b):
     """
@@ -70,7 +71,7 @@ def is_superset(a, b):
     if not isinstance(a, set) or not isinstance(b, set):
         raise TypeError("a and/or b is not a set.")
     return a >= b
-    
+
 
 def is_subset(a, b):
     """
@@ -119,7 +120,7 @@ def most_frequent_value_or_values(d):
             result.add(value)
             
     return result
-        
+
 
 def key_is_in_both_dictionaries(d1, d2, key):
     """
@@ -147,7 +148,7 @@ def word_frequencies(s):
             raise TypeError("S is not a string.")
     words = s.split()
    
-    word_frequency=Counter(words)
+    word_frequency = Counter(words)
 
     return dict(word_frequency)
         
