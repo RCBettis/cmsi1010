@@ -1,102 +1,64 @@
-
-
 import math
 
 
-
 class Rectangle:
-    def __init__(self, length, width):
-     self.width = width
-     self.length = length
+    def __init__(self, height, width):
+        self.width = width
+        self.height = height
 
     def area(self):
-     if self.width and self.length > 0:
-         return self.width * self.length
-    
-    def perimeter(self):
-     if self.width and self.length > 0:
-        return(self.width * 2) + (self.length * 2)
-        
-    def __str__(self):
-         return f"Rectangle({self.length} x {self.width})"
+        return self.width * self.height
 
-    
+    def perimeter(self):
+        return (self.width * 2) + (self.height * 2)
+
+    def __str__(self):
+        return f"Rectangle({self.width} x {self.height})"
 
 
 class Circle:
- def __init__ (self, radius):
-   self.radius = radius
+    def __init__(self, radius):
+        self.radius = radius
 
- def area(self):
-   if self.radius > 0:
-    return math.pi * (self.radius**2)
+    def area(self):
+        return math.pi * (self.radius**2)
 
- def circumference(self):
-   if self.radius > 0:
-      return 2 * math.pi * self.radius 
+    def circumference(self):
+        return 2 * math.pi * self.radius
 
- def __str__(self):
-   return f"Circle(radius={self.radius})"
-
-
-
+    def __str__(self):
+        return f"Circle(radius={self.radius})"
 
 
 class Song:
-   def __init__(self, title, artist, duration):
-      self.title= title
-      self.artist= artist
-      self.duration= duration
+    def __init__(self, title, artist, duration):
+        self.title = title
+        self.artist = artist
+        self.duration = duration
 
-   def play(self):
-      print (f"Playing {self.title} by {self.artist} ({self.duration}s)")
+    def play(self):
+        print(f"Playing {self}")
 
-   def __str__(self):
-      return f"{self.title} by {self.artist} ({self.duration}s)"
-      
-
-
-
+    def __str__(self):
+        return f"{self.title} by {self.artist} ({self.duration}s)"
 
 
 class Playlist:
+    def __init__(self):
+        self.playlist = []
 
-    
-  
- def __init__(self):
-       self.playlist = []
+    def add_song(self, song):
+        self.playlist.append(song)
 
- def add_song(self,song):
-      self.playlist.append(song)
+    def __str__(self):
+        if not self.playlist:
+            return "Playlist is empty."
 
+        return "|".join(str(song) for song in self.playlist)
 
- def __str__(self):
-    song_strings= []
-    if len(self.playlist) <= 0:
-      return f"Playlist is empty"
-    else:
-     for s in self.playlist:
-       song_strings.append(str(s))
-       result= "|".join(song_strings)
-       
-    return result
-    
-
- def play_all(self):
-     for s in self.playlist:
-      s.play()
-
- 
- 
-    
-      
-
-    
-
-      
-      
-
-
+    def play_all(self):
+        for s in self.playlist:
+            s.play()
 
 
 def test_rectangle():
