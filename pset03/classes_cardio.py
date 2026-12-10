@@ -2,7 +2,7 @@ import math
 
 
 class Rectangle:
-    def __init__(self, height, width):
+    def __init__(self, width, height):
         self.width = width
         self.height = height
 
