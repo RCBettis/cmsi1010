@@ -36,7 +36,6 @@ def deal_one_five_card_hand():
     return set(deck[:5])
 
 
-
 def deal(number_of_hands, cards_per_hand):
     if not isinstance(number_of_hands, int):
         raise TypeError('Need an integer number of hands')
@@ -56,25 +55,25 @@ def deal(number_of_hands, cards_per_hand):
     return all_hands
 
 
-
 def poker_classification(hand):
     if not isinstance(hand, set):
         raise TypeError("Hand must be a set for poker")
     if len(hand) != 5:
         raise ValueError("Hand must have five cards")
 
+    for card in hand:
+        if not isinstance(card, Card):
+            raise TypeError("All items in hand must be Cards")
+
     ranks = tuple(sorted(card.rank for card in hand))
     suits = {card.suit for card in hand}
 
     is_flush = len(suits) == 1
     is_royal_ranks = ranks == (1, 10, 11, 12, 13)
-    is_low_ace_straight = ranks == (1, 2, 3, 4, 5)
     is_normal_straight = (
         ranks == tuple(range(ranks[0], ranks[0] + 5))
-        if ranks[0] <= 9
-        else False
     )
-    is_straight = is_low_ace_straight or is_normal_straight or is_royal_ranks
+    is_straight =  is_normal_straight or is_royal_ranks
 
     counts = tuple(sorted(Counter(ranks).values(), reverse=True))
 
