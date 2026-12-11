@@ -10,6 +10,38 @@ arrow key to start the plane again. It will accelerate on the ground until
 it is going fast enough, at which point the user presses the up arrow key
 to take off. The plane will then rise to a cruising altitude and fly until
 the user presses the down arrow key to start descending again.
+
+ENHANCEMENTS:
+
+(1) : Independently implemented automatic acceleration by 0.1
+every frame while plane is in "rising" state, and when plane is
+in "flying" state and has not reached maximum speed. Likewise,
+implemented automatic deceleration by 0.1 every frame while plane is
+in "descending" state.
+
+(2) : Added code from copilot to continuously display exact speed and
+create a speedometer.
+
+(3) : Added code from copilot to continuously display exact altitude.
+
+(4) : Added code from copilot to display appropriate altitude for
+landing. Used code from copilot as a reference to create code to
+display appropriate speed range for take off.
+
+(5) : Added code from copilot to create three clouds, each comprised of
+four overlapping circles of three colors.
+
+(6) : Adjusted MAX_PLANE_SPEED variable to allow higher maximum speed,
+and more variability.
+
+(7) : Independently revised event handling loop to allow wider range of
+controls in and among various states. Plane can now reaccelerate before
+decelerating completely to 0, allowing plane to transition from "braking", "stopped",
+"down" state to "starting" state. Plane can now decelerate before reaching maximum
+speed, allowing plane to transition from "starting" state to "braking" state.
+Plane can take off immediately after transitioning into "down" state when its
+current speed is within acceptable range or when decelerating down to that speed range.
+
 """
 
 import math
@@ -26,71 +58,91 @@ GROUND_LEVEL = HEIGHT - (GRASS_HEIGHT // 2)
 TREE_SPACING = 173
 MAX_PLANE_SPEED = 40
 CRUISING_ALTITUDE = 50
+TAKEOFF_MIN_SPEED = 18
+TAKEOFF_MAX_SPEED = 25
+LANDING_MIN_ALTITUDE = 300
+LANDING_MAX_ALTITUDE = 400
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Plane Landing")
 clock = pygame.time.Clock()
+HUD_FONT = pygame.font.SysFont(None, 24)
 
-def player_information():
-    font = pygame.font.SysFont(None, 24)
 
+def draw_hud(plane):
     # Background box for speedometer and altitude indicator.
+    # Draws a filled in black rectangle at (x=10, y=10)
+    # Draws the border of rectangle with exact width/height, at same (x,y) in white
     pygame.draw.rect(screen, (0, 0, 0), (10, 10, 180, 80))
     pygame.draw.rect(screen, (255, 255, 255), (10, 10, 180, 80), 2)
 
     # Speed text
-    speed_text = font.render(
+    # Stores text image of resulting statement of f-string
+    # f-string incorporates current speed (including one digit after decimal)
+    # Exact speed is displayed at (x=20, y=25) on screen.
+    speed_text = HUD_FONT.render(
         f"Speed: {plane.speed:.1f}", True, (255, 255, 255)
     )
     screen.blit(speed_text, (20, 25))
 
     # Speed bar
+    # Defines parameters for speedometer to be used later
     bar_width = 100
     bar_height = 12
     bar_x = 30
     bar_y = 45
-
+    # Draws background rectangle for speedometer with predefined parameters
     pygame.draw.rect(
             screen, (100, 100, 100),
             (bar_x, bar_y, bar_width, bar_height)
         )
-    
+
+    # Creates a fill_width variable to be used when creating speedometer indicator
+    # Creates an indicator rectangle with same (x,y) and bar_height as background rectangle
+    # Indicator rectangle's width changes continuously according to fluctuating plane.speed
     fill_width = (plane.speed / MAX_PLANE_SPEED) * bar_width
     pygame.draw.rect(
             screen, (0, 255, 0),
             (bar_x, bar_y, fill_width, bar_height)
         )
-#Added above code from copilot to create speedometer to help player with timing takeoffs. 
 
-    altitude_text = font.render(
+    # Altitude Indicator
+    # Stores text image of resulting statement of f-string
+    # F-string incorporates current altitude (plane.y)
+    # Altitude is displayed at (x=20, y=60) on screen
+    altitude_text = HUD_FONT.render(
     f"Altitude: {int(plane.y)}", True, (255, 255, 255)
-)
+    )
     screen.blit(altitude_text, (20, 60))
 
-#Added above code from copilot to create altitude indicator to assist player with timing preparation for touchdown. 
-
-# Landing instruction
-    landing_instruction = font.render(
-    "Raise Nose For Touchdown ---> 300 <= altitude <= 400.", True, (255, 52, 25)
-)
+    # Landing instruction
+    # Font.render() takes message and turns it into a drawable surface.
+    # True enables anti-aliasing making the text smoother.
+    # RGB tuple determines text color.
+    # Then "landing_instruction" stores resulting text image.
+    # screen.blit copies "landing_instruction" onto screen at (x=20,y=200)
+    landing_instruction = HUD_FONT.render(
+    f"Raise Nose For Touchdown ---> "
+    f"{LANDING_MIN_ALTITUDE} <= altitude <= "
+    f"{LANDING_MAX_ALTITUDE}.",
+    True, (255, 52, 25)
+    )
     screen.blit(landing_instruction, (20, 200))
 
-#Added above code to inform player of required altitude to prepare for touchdown. 
-
-# Takeoff instruction
-    takeoff_instruction = font.render(
-    "Takeoff ---> Both tail and nose are on ground AND 18 <= speed <= 20.", True, (255, 52, 25)
+    # Takeoff instruction
+    # Font.render() takes message and turns it into a drawable surface.
+    # True enables anti-aliasing making the text smoother.
+    # RGB tuple determines text color.
+    # Then "takeoff_instruction" stores resulting text image.
+    # screen.blit copies "takeoff_instruction" onto screen at (x=20,y=230)
+    takeoff_instruction = HUD_FONT.render(
+    f"Takeoff ---> Both tail and nose are on ground "
+    f" AND {TAKEOFF_MIN_SPEED} <= speed <= "
+    f"{TAKEOFF_MAX_SPEED}.",
+    True, (255, 52, 25)
     )
-
     screen.blit(takeoff_instruction, (20, 230))
-
-#Independently implemented takeoff instruction by referring to previous code.
-#Informs player of required speed to begin rising. 
-
-    
-
-   
 
 
 @dataclass
@@ -117,39 +169,47 @@ class Plane:
     # The states are:
     #
     # "flying"     : the plane is in the air at the cruising altitude,
-    #                moving forward. The user can press the down arrow
+    #                moving forward. If the plane has not reached the
+    #                maximum speed, the plane's speed will automatically
+    #                increase in speed by 0.1 until maximum speed is met.
+    #                The user can press the down arrow
     #                key to start descending.
     # "descending" : the plane is descending towards the ground, facing
-    #                downwards. The user can press the up arrow key to
+    #                downwards. The plane automatically decreases in speed
+    #                0.1 every frame. The user can press the up arrow key to
     #                raise the nose and start landing. If they raise the
-    #                nose too early, the plane will start rising again.
-    #                If they raise the nose too late, the plane will
-    #                crash. Raising it just right will put the plane
-    #                in the "landing" state.
+    #                nose outside the landing zone of 300 to 400 altitude,
+    #                the plane will also enter "rising" state.
     # "landing"    : the plane has just brought the nose up, right above
     #                the ground, and is still going down. When it hits
     #                the ground, it will be in the "touching" state.
     # "touching"   : the plane has just touched the ground, and is
     #                still moving forward with the nose up. The user
-    #                can press the down arrow key to lower the nose,
-    #                but it will still be moving forward fast.
+    #                can press the down arrow key to lower the nose
     # "down"       : the user has just lowered the nose so all wheels
     #                are on the ground and the plane is moving
-    #                forward. The user needs to press the Return key
-    #                here to start braking.
-    # "braking"    : the plane is on the ground, decelerating. When
-    #                it comes to a stop, it will be in the "stopped"
-    #                state.
+    #                forward. The user can press the return key
+    #                here to start braking or right arrow key to accelerate.
+    #                If plane is already within acceptable speed range,
+    #                user may press return key to take off immediately.
+    # "braking"    : the plane is on the ground, decelerating. The player
+    #                can press the right arrow key to accelerate or the
+    #                up arrow key to take off if within acceptable speed range.
     # "stopped"    : the plane has come to a stop on the ground.
     #                In the stopped state, the user can press the right
     #                arrow key to start the plane moving again.
-    # "starting"   : the plane is starting to move on the ground, and
-    #                the user can press the up arrow key to take off.
-    # "rising"     : the plane is rising after touching down. It will
-    #                keep rising until it reaches the cruising altitude
+    # "starting"   : the plane is moving forward on the ground, and
+    #                the user can press the up arrow key to take off if
+    #                within acceptable speed range. The user can press return key
+    #                to decelerate to acceptable speed range, and then use up
+    #                arrow key to take off.
+    # "rising"     : the plane is rising after touching down. It automatically
+    #                increases in speed by 0.1 every frame, while
+    #                rising until it reaches the cruising altitude
     #                in which case it will automatically level off and
     #                return to the "flying" state.
     # "crashed"    : the plane has crashed and is no longer moving.
+    #
 
     def move(self):
         if self.state != "stopped":
@@ -158,16 +218,14 @@ class Plane:
             self.speed += 0.1
             if self.speed >= MAX_PLANE_SPEED:
                 self.speed = MAX_PLANE_SPEED
-    #Implemented automatic increase in speed if not already at max speed when plane reaches cruising altitude.
         elif self.state == "descending":
             self.y += self.speed * 0.1
             self.speed -= 0.1
-             #Implemented automatic decrease in speed while plane is descending. 
             if self.y >= GROUND_LEVEL:
-             self.state = "crashed"
-             self.color = (255, 0, 0)  # red for crashed
-             self.speed = 0
-             self.y = GROUND_LEVEL
+                self.state = "crashed"
+                self.color = (255, 0, 0)  # red for crashed
+                self.speed = 0
+                self.y = GROUND_LEVEL
         elif self.state == "landing":
             self.y += self.speed * 0.1
             if self.y >= GROUND_LEVEL:
@@ -196,8 +254,6 @@ class Plane:
             self.speed += 0.1
             if self.speed >= MAX_PLANE_SPEED:
                 self.speed = MAX_PLANE_SPEED
-    #Implemented automatic increase in speed while rising to cruising altitude. 
-
 
 plane = Plane(0, y=CRUISING_ALTITUDE)
 
@@ -206,20 +262,18 @@ def draw_tree(x, y):
     pygame.draw.rect(screen, (139, 69, 19), (x-5, y-20, 10, 20))
     pygame.draw.polygon(screen, (0, 128, 0), [(x-30, y-20), (x+30, y-20), (x, y-100)])
 
+
+# When the function draw_cloud is called, four circles are drawn using three defined
+# RGB tuples with their respective centers at a given (x,y) coordinate with a given radius.
 def draw_cloud(x, y):
-  white = (255, 255, 255)
-  light_gray = (120,120,120)
-  very_dark_gray = (92,92,92)
-  medium_dark_gray = (100,100,100)
+    white = (255, 255, 255)
+    soft_gray = (120, 120, 120)
+    medium_gray = (92, 92, 92)
 
-
-
-  pygame.draw.circle(screen, white, (x, y), 25)
-  pygame.draw.circle(screen, light_gray, (x + 25, y - 10), 30)
-  pygame.draw.circle(screen, very_dark_gray, (x + 55, y), 25)
-  pygame.draw.circle(screen, white, (x + 30, y + 5), 25)
-
-#Used copilot to create function for creating clouds/independently modified colors. 
+    pygame.draw.circle(screen, white, (x, y), 25)
+    pygame.draw.circle(screen, soft_gray, (x + 25, y - 10), 30)
+    pygame.draw.circle(screen, medium_gray, (x + 55, y), 25)
+    pygame.draw.circle(screen, white, (x + 30, y + 5), 25)
 
 
 def draw_scene():
@@ -234,7 +288,7 @@ def draw_scene():
         while x < WIDTH:
             draw_tree(x, GRASS_TOP)
             x += TREE_SPACING
-        player_information()
+        draw_hud(plane)
         plane.draw()
         plane.move()
     clock.tick(60)
@@ -250,31 +304,29 @@ while True:
             if event.key == pygame.K_DOWN and plane.state in ("flying", "rising"):
               plane.rotation = -0.2
               plane.state = "descending"
+            # Plane can only raise nose to prepare for landing when
+            # LANDING_MIN_ALTITUDE <= plane.y <= LANDING_MAX_ALTITUDE .
             elif event.key == pygame.K_UP and plane.state == "descending":
                 plane.rotation = 0.2
-                if 0<=plane.y<=299  or 401<=plane.y<=GROUND_LEVEL:
+                if plane.y < LANDING_MIN_ALTITUDE or plane.y > LANDING_MAX_ALTITUDE:
                     plane.state = "rising"
                 else:
                     plane.state = "landing"
-            #Plane can only raise nose to prepare for landing when 300 <=plane.y<= 400. 
-            #If up key is pressed too early or too late, the plane becomes rising again.
             elif event.key == pygame.K_DOWN and plane.state == "touching":
                 plane.rotation = 0
                 plane.state = "down"
             elif event.key == pygame.K_RETURN and plane.state == "down":
                 plane.state = "braking"
+            # Allows plane to transition from "braking", "stopped", "down" state to "starting" state.
             elif event.key == pygame.K_RIGHT and plane.state in ("braking", "stopped", "down"):
                 plane.state = "starting"
-#Modified if statement so plane can reaccelerate before decelerating completely to 0.
-#Allows plane to transition from "braking", "stopped", "down" state to "starting" state.
+            # Allows plane to transition from "starting" state to "braking" state.
             elif event.key == pygame.K_RETURN and plane.state == "starting":
                 plane.state = "braking"
-#Added if statement so plane can decelerate before reaching maximum speed, 
-#Allows plane to transition from "starting" state to "braking" state. 
+            # Take off functionality available during "down" and "braking" state and changed speed constraints.
+            # Plane can take off when TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED
             elif event.key == pygame.K_UP:
-                  if plane.state in ("starting", "down","braking") and 18<=plane.speed<=20:
-                   plane.rotation = 0.1
-                   plane.state = "rising"
-#Modified if statement to include "down" and "braking" state and changed speed constraints.
-#Plane can takeoff again when its current speed is within acceptable range or when decelerating down to that speed range. 
+                  if plane.state in ("starting", "down", "braking") and TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED:
+                      plane.rotation = 0.1
+                      plane.state = "rising"
     draw_scene()
