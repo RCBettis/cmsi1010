@@ -326,7 +326,8 @@ while True:
             # Take off functionality available during "down" and "braking" state and changed speed constraints.
             # Plane can take off when TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED
             elif event.key == pygame.K_UP:
-                  if plane.state in ("starting", "down", "braking") and TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED:
-                      plane.rotation = 0.1
-                      plane.state = "rising"
+                  if plane.state in ("starting", "down", "braking"):
+                      if TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED:
+                          plane.rotation = 0.1
+                          plane.state = "rising"
     draw_scene()
