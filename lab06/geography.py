@@ -34,5 +34,11 @@ countries = {
         "coordinates": (64.1470, -21.9408),
         "region": "Northern Europe",
         "landmarks": ["Blue Lagoon", "Hallgrímskirkja", "Gullfoss Waterfall"]
+    },
+    "philippines": {
+        "capital" : "Manila",
+        "coordinates": (14.5995, 120.9842),
+        "region": "Southeast Asia",
+        "landmarks": ["Intramuros", "Mayon Volcano", "Chocolate Hills" ]
     }
 }
