@@ -1,0 +1,299 @@
+[33mcommit 9ec0150a57400789ec1c2816a51b7c2c3c1544ea[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Nov 30 17:20:04 2026 -0800
+
+    Progress on pset04
+
+[33mcommit f965e663fcdd7ab9e92afa330200f5578fcd0545[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Nov 18 00:58:31 2026 -0800
+
+    Finished pset03
+
+[33mcommit b6b94bc3f1257eab8aed7cf6face6a835b1c19cd[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Nov 18 00:49:34 2026 -0800
+
+    Finished poker_game.py
+
+[33mcommit 6f88fb756731e9156fc389985538014fa1ad0082[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Tue Nov 17 10:58:47 2026 -0800
+
+    Finished classes_cardio.py
+
+[33mcommit 2a25ca0974c9bde7dd298de0031af60a45dc9099[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Nov 16 19:43:41 2026 -0800
+
+    Finished lab14
+
+[33mcommit b4fa8f650fe7271c4fdeec27d2cc0f2a101152df[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Nov 16 01:10:56 2026 -0800
+
+    Finished Rectangle and Circle Classes of Cardio
+
+[33mcommit f5f56997e22b1ad1faada08d7b053a7b3cdaad6e[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Nov 16 00:03:17 2026 -0800
+
+    All tests passed for card.py
+
+[33mcommit adb0b85122ac61845f0d81e5a95b836b9314e086[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Nov 9 17:20:25 2026 -0800
+
+    Completed lab13
+
+[33mcommit 96bdc0fe53c67e4141caff08ff5a45a6cf3dfd1d[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sun Nov 8 23:38:17 2026 -0800
+
+    Deleted unecessary line of code from card.py
+
+[33mcommit b78b6e68c7e14fd4cf7e50b4a631c27d01ad3b9f[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sun Nov 8 23:37:27 2026 -0800
+
+    Completed Lab11
+
+[33mcommit ee2f9a0545b7dfc6d8b3e1326a1f8fd240e832e9[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sun Nov 8 17:57:50 2026 -0800
+
+    Completed grandparents_of method challenge!
+
+[33mcommit af61403e2757d67e0abd11e3163a1c837468e707[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 28 17:45:11 2026 -0700
+
+    Progress made on lab11, stopped before inputting constraints
+
+[33mcommit 543228c7eb999acc3213173a9c95702d045a64ea[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 28 15:42:50 2026 -0700
+
+    Changed README name
+
+[33mcommit 3a64bd4c00ed305be7a42ceea5511ddb58c3eef8[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Oct 26 17:20:15 2026 -0700
+
+    Created lab11 file and finished lab 10
+
+[33mcommit 6782d3b3060c6047d7e73698c9d126e56e93ef6b[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Oct 26 16:41:49 2026 -0700
+
+    Made progress on lab10
+
+[33mcommit 8fe920bffab3f4212f90ef47fa042f602689d635[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Thu Oct 22 23:30:46 2026 -0700
+
+    Created README.md for lab10
+
+[33mcommit aa11c2c357b14f167dba1ae3559fc2ddd9aed2bb[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Thu Oct 22 23:27:17 2026 -0700
+
+    Removed comments from mad_lips and data_structures_cardio. READY TO SUBMIT!
+
+[33mcommit 30ce09148813f1029b7ddeee25233304455c3dd6[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Thu Oct 22 23:18:21 2026 -0700
+
+    Finished mad_libs.py!
+
+[33mcommit ce9f437083ec850c249a3810858531b37bddee7c[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 21 22:24:03 2026 -0700
+
+    Finished data_structures_cardio!
+
+[33mcommit 2a913dbe54546f3e529da406e6db37f32444c87a[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 21 17:19:11 2026 -0700
+
+    Attempted another function
+
+[33mcommit f26bdc78aaee815c5ccfa1c74f2657a1b873bbea[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 21 17:18:40 2026 -0700
+
+    Made progress on lab10
+
+[33mcommit 51d82f8ed02c3d466de75aa6d85e6f17976afb53[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 21 15:58:27 2026 -0700
+
+    Created a README
+
+[33mcommit c25be0d7ade43e92bce23edc1c3e104b65b5e64f[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 21 15:56:37 2026 -0700
+
+    Created a readme
+
+[33mcommit 9a89a6ac022b4c635a9b3463423fd2d0a5baf8a8[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Oct 19 16:55:12 2026 -0700
+
+    Completed lab09
+
+[33mcommit 176ad17a619e067e85206eeb4c15044ffbfea142[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 14 18:43:02 2026 -0700
+
+    Made progress on data_structure_cardio!
+
+[33mcommit eac4e4ab832f25540d9daedeea60dba37ba0d25f[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Oct 14 17:12:29 2026 -0700
+
+    Did first two challenges!
+
+[33mcommit cb189007947fb612f125431a35e9d44e0eb064ad[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Oct 5 17:20:11 2026 -0700
+
+    Lab07 complete
+
+[33mcommit 60f2a610dc548cda88e5f256f6af72cd5f75f4ee[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sat Oct 3 21:44:09 2026 -0700
+
+    Deleted random folder created during lab02
+
+[33mcommit e926ccbe0c57817bcb537b2c8403ffcf52e0ccbe[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sat Oct 3 21:43:00 2026 -0700
+
+    Standardized README.md format across lab folders
+
+[33mcommit 93f7135bd2bdbca549d9f6f442048ac4a083677b[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sat Oct 3 21:37:49 2026 -0700
+
+    Both homework problems done-ready to submit!
+
+[33mcommit 20e1b9dc41c93272abec94abf8e9c49f9fe1401d[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sat Oct 3 20:19:54 2026 -0700
+
+    Added personal comments to number guesser game, FINISHED!
+
+[33mcommit 22893ad5cd0bd17f46c0fe42891d3dab24d2550f[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Fri Oct 2 17:54:39 2026 -0700
+
+    Code is working on Number Guesser, just have to clean up comments
+
+[33mcommit a194bd7c16138ad53497d9d12474ac1cef289e38[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 30 16:47:02 2026 -0700
+
+    Change to lab04 README
+
+[33mcommit 8e6d90ff67ec0ec03ebdc5e3734a0df7e6b996ae[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 30 16:36:52 2026 -0700
+
+    Added README.md and completed lab
+
+[33mcommit b3f88aae0f161409a28808dc9f20c0c86be611a3[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 30 15:53:39 2026 -0700
+
+    Added README to Lab05
+
+[33mcommit 5e6a4b3b9ae030bf182c8d980176f9a70886fbac[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 30 15:42:20 2026 -0700
+
+    Added README to lab04
+
+[33mcommit 88d0f46b1aff23c44b0b83b4603c1c56b25d8630[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Sep 28 17:20:42 2026 -0700
+
+    Made Progress
+
+[33mcommit 9c4f01671007c17535af4c94de9738f4697ddca2[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Sep 28 16:50:10 2026 -0700
+
+    Added more templates and iterations
+
+[33mcommit baf3dcec487ebf2d372ebca86fbbfd02bfaea8b3[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Sat Sep 26 23:11:38 2026 -0700
+
+    All tests passed
+
+[33mcommit 9bce268cb7472647b80f1f308e45ada81744b19b[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 23 20:32:57 2026 -0700
+
+    First three of function cardio
+
+[33mcommit f26de0818a745c3f188e96066dee3e81dff96627[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 23 17:24:11 2026 -0700
+
+    Lab05
+
+[33mcommit f89549388b91a2856fa1b71f15cc0394c93061f5[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 23 16:02:00 2026 -0700
+
+    Added a break to loop
+
+[33mcommit ac0cb5d59337b708db70b4ea07f8bc0f26e8c285[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 23 15:34:05 2026 -0700
+
+    Fixed pet names to be compatible with changes
+
+[33mcommit 8fd2e8df85818f51bcd43047b26a779582793d57[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Sep 21 17:17:58 2026 -0700
+
+    Progress on zoo.py
+
+[33mcommit aa26deead34cbb1c2a23d8c0c4dc9d48238edf90[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Sep 21 16:55:14 2026 -0700
+
+    Initial implementation of the petting zoo
+
+[33mcommit bb59dc407bf057f17ddb6b7e94bebc4d75804450[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Sep 21 16:04:38 2026 -0700
+
+    Add .gitignore
+
+[33mcommit a33489e67910f45608f7a10f53820d656678b412[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Mon Sep 21 15:57:30 2026 -0700
+
+    Changes to lab01 Readme
+
+[33mcommit 095e3c67b1604affeb77fcaca8ef4602d1ba9166[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 16 16:57:20 2026 -0700
+
+    Change to readme on lab03
+
+[33mcommit 5ab2beae7f1b28230f6bfece7add50c66b533e9c[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 16 16:53:37 2026 -0700
+
+    Be more honest about lab 01 contents
+
+[33mcommit 2ca7275f3ea90e829a10db1dcd40d3b3d0fed6f6[m
+Author: RColin Bettis <rcolinbettis@gmail.com>
+Date:   Wed Sep 16 16:47:01 2026 -0700
+
+    First three labs
