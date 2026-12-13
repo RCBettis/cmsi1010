@@ -1,0 +1,11 @@
+from collections import Counter
+
+s = "Cupcake Donut Donut Cupcake Turnover Cobbler Cupcake Pie"
+
+if not isinstance(s, str):
+    raise TypeError("S is not a string.")
+
+words = s.split()
+word_frequency = Counter(words)
+
+print(dict(word_frequency))
