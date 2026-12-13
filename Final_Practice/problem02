@@ -1,0 +1,14 @@
+print("Welcome to Fishing Game")
+
+while True:
+
+    response = input("Please enter a number between 1 and 14 or 'exit' to quit. ")
+    if response == 'quit':
+        break
+    try:
+        user_number = int(response)
+        if 1 <= user_number <= 14:
+            for count in range(1, user_number + 1):
+                print(f"{(count * 2) // 1.5} fish caught today!")
+    except ValueError:
+        print("Please enter a valid number between 1 and 14")
