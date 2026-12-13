@@ -1,0 +1,39 @@
+import locale
+
+locale.setlocale(locale.LC_ALL, 'en_US.UTF-8')
+
+class Bank_Account:
+    def __init__(self, balance):
+        self.balance = balance
+        if self.balance <= 0:
+                    raise ValueError("Please enter a balance of more than $0")
+
+
+    def withdraw(self, other):
+        if other <= 0 or other >= self.balance:
+            raise ValueError("Please enter a withdrawal amount greater than $0/Insufficient Funds")
+        self.balance -= other
+        return self.balance
+
+    def deposit(self, other):
+        if other <= 0:
+            raise ValueError("Please enter a deposit amount greater than 0")
+        self.balance += other
+        return self.balance
+
+    def __str__(self):
+        return f"Current balance is {locale.currency(self.balance, grouping=True)}"
+
+person1=Bank_Account(1236.67)
+person2=Bank_Account(10000.88)
+person3=Bank_Account(2)
+
+person1.deposit(3000)
+person2.withdraw(10001.88)
+person3.deposit(1)
+
+print(person1)
+print(person2)
+print(person3)
+
+
