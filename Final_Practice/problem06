@@ -1,0 +1,12 @@
+import sys
+
+product = 1
+for arg in sys.argv[1:]:
+    try:
+        num = int(arg)
+        product *= num
+    except ValueError:
+        raise ValueError("Argument must be an integer")
+
+
+print(product)
