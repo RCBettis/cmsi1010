@@ -1,3 +1,5 @@
 Lab #10: Family Tree
 
-Incomplete (Will add description when finished next class.)
+Learned about dataclasses, including __init__, __str__, objects, and methods.
+
+Challenge(s): Added method to display grandparents of given individual.
