@@ -1,0 +1,41 @@
+import pygame
+from dataclasses import dataclass
+
+pygame.init()
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Draw Circles")
+clock = pygame.time.Clock()
+
+@dataclass
+class Circle:
+    x: int
+    y: int
+    radius: int = 20
+    color = (1, 101, 252)
+
+    def draw(self):
+        pygame.draw.circle(screen, self.color, (self.x, self.y), self.radius)
+
+def draw_scene():
+    screen.fill((0, 100, 0))
+    for round in circles:
+        round.draw()
+    pygame.display.flip()
+
+circle1 = Circle(100, 100, radius=20)
+circle2 = Circle(500, 500, radius=20)
+circles = [circle1, circle2]
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            raise SystemExit
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            x, y = event.pos
+            circles.append(Circle(x,y))
+
+
+    clock.tick(60)
+    draw_scene()
