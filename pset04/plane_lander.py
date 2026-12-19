@@ -61,7 +61,8 @@ CRUISING_ALTITUDE = 50
 TAKEOFF_MIN_SPEED = 18
 TAKEOFF_MAX_SPEED = 25
 LANDING_MIN_ALTITUDE = 300
-LANDING_MAX_ALTITUDE = 400
+LANDING_MAX_ALTITUDE = 450
+
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -70,88 +71,13 @@ clock = pygame.time.Clock()
 HUD_FONT = pygame.font.SysFont(None, 24)
 
 
-def draw_hud(plane):
-    # Background box for speedometer and altitude indicator.
-    # Draws a filled in black rectangle at (x=10, y=10)
-    # Draws the border of rectangle with exact width/height, at same (x,y) in white
-    pygame.draw.rect(screen, (0, 0, 0), (10, 10, 180, 80))
-    pygame.draw.rect(screen, (255, 255, 255), (10, 10, 180, 80), 2)
-
-    # Speed text
-    # Stores text image of resulting statement of f-string
-    # f-string incorporates current speed (including one digit after decimal)
-    # Exact speed is displayed at (x=20, y=25) on screen.
-    speed_text = HUD_FONT.render(
-        f"Speed: {plane.speed:.1f}", True, (255, 255, 255)
-    )
-    screen.blit(speed_text, (20, 25))
-
-    # Speed bar
-    # Defines parameters for speedometer to be used later
-    bar_width = 100
-    bar_height = 12
-    bar_x = 30
-    bar_y = 45
-    # Draws background rectangle for speedometer with predefined parameters
-    pygame.draw.rect(
-            screen, (100, 100, 100),
-            (bar_x, bar_y, bar_width, bar_height)
-        )
-
-    # Creates a fill_width variable to be used when creating speedometer indicator
-    # Creates an indicator rectangle with same (x,y) and bar_height as background rectangle
-    # Indicator rectangle's width changes continuously according to fluctuating plane.speed
-    fill_width = (plane.speed / MAX_PLANE_SPEED) * bar_width
-    pygame.draw.rect(
-            screen, (0, 255, 0),
-            (bar_x, bar_y, fill_width, bar_height)
-        )
-
-    # Altitude Indicator
-    # Stores text image of resulting statement of f-string
-    # F-string incorporates current altitude (plane.y)
-    # Altitude is displayed at (x=20, y=60) on screen
-    altitude_text = HUD_FONT.render(
-    f"Altitude: {int(plane.y)}", True, (255, 255, 255)
-    )
-    screen.blit(altitude_text, (20, 60))
-
-    # Landing instruction
-    # Font.render() takes message and turns it into a drawable surface.
-    # True enables anti-aliasing making the text smoother.
-    # RGB tuple determines text color.
-    # Then "landing_instruction" stores resulting text image.
-    # screen.blit copies "landing_instruction" onto screen at (x=20,y=200)
-    landing_instruction = HUD_FONT.render(
-    f"Raise Nose For Touchdown ---> "
-    f"{LANDING_MIN_ALTITUDE} <= altitude <= "
-    f"{LANDING_MAX_ALTITUDE}.",
-    True, (255, 52, 25)
-    )
-    screen.blit(landing_instruction, (20, 200))
-
-    # Takeoff instruction
-    # Font.render() takes message and turns it into a drawable surface.
-    # True enables anti-aliasing making the text smoother.
-    # RGB tuple determines text color.
-    # Then "takeoff_instruction" stores resulting text image.
-    # screen.blit copies "takeoff_instruction" onto screen at (x=20,y=230)
-    takeoff_instruction = HUD_FONT.render(
-    f"Takeoff ---> Both tail and nose are on ground "
-    f" AND {TAKEOFF_MIN_SPEED} <= speed <= "
-    f"{TAKEOFF_MAX_SPEED}.",
-    True, (255, 52, 25)
-    )
-    screen.blit(takeoff_instruction, (20, 230))
-
-
 @dataclass
 class Plane:
     x: int
     y: int
     state: str = "flying"
-    speed: int = MAX_PLANE_SPEED
-    rotation: int = 0
+    speed: float = MAX_PLANE_SPEED
+    rotation: float = 0
     color: tuple = (100, 100, 100)
 
     def draw(self):
@@ -165,9 +91,53 @@ class Plane:
             for x, y in base_coords]
         coords = [(WIDTH//2 + 4*x, self.y - 4*y) for x, y in rotated]
         pygame.draw.polygon(screen, self.color, coords)
+    
+    def accelerate(self):
+        self.speed = min(self.speed + 0.1, MAX_PLANE_SPEED)
+    
+    def move(self):
+        if self.state != "stopped":
+            self.x += self.speed % TREE_SPACING
+        if self.state == "flying":
+            self.accelerate()
+        elif self.state == "descending":
+            self.y += self.speed * 0.1
+            self.speed -= 0.1
+            if self.y >= GROUND_LEVEL:
+                self.state = "crashed"
+                self.color = (255, 0, 0)  # red for crashed
+                self.speed = 0
+                self.y = GROUND_LEVEL
+        elif self.state == "landing":
+            self.y += self.speed * 0.1
+            if self.y >= GROUND_LEVEL:
+                self.state = "touching"
+                self.y = GROUND_LEVEL
+        elif self.state == "touching":
+            pass
+        elif self.state == "down":
+            pass
+        elif self.state == "braking":
+            self.speed -= 0.1
+            if self.speed <= 0:
+                self.speed = 0
+                self.state = "stopped"
+        elif self.state == "starting":
+            self.y = GROUND_LEVEL
+            self.accelerate()
+        elif self.state == "rising":
+            self.y -= self.speed * 0.1
+            if self.y <= CRUISING_ALTITUDE:
+                self.y = CRUISING_ALTITUDE
+                self.state = "flying"
+                self.rotation = 0
+            self.accelerate()
+            
+
+plane = Plane(0, y=CRUISING_ALTITUDE)
 
     # The states are:
-    #
+    
     # "flying"     : the plane is in the air at the cruising altitude,
     #                moving forward. If the plane has not reached the
     #                maximum speed, the plane's speed will automatically
@@ -209,53 +179,82 @@ class Plane:
     #                in which case it will automatically level off and
     #                return to the "flying" state.
     # "crashed"    : the plane has crashed and is no longer moving.
-    #
+    
 
-    def move(self):
-        if self.state != "stopped":
-            self.x += self.speed % TREE_SPACING
-        if self.state == "flying":
-            self.speed += 0.1
-            if self.speed >= MAX_PLANE_SPEED:
-                self.speed = MAX_PLANE_SPEED
-        elif self.state == "descending":
-            self.y += self.speed * 0.1
-            self.speed -= 0.1
-            if self.y >= GROUND_LEVEL:
-                self.state = "crashed"
-                self.color = (255, 0, 0)  # red for crashed
-                self.speed = 0
-                self.y = GROUND_LEVEL
-        elif self.state == "landing":
-            self.y += self.speed * 0.1
-            if self.y >= GROUND_LEVEL:
-                self.state = "touching"
-                self.y = GROUND_LEVEL
-        elif self.state == "touching":
-            pass
-        elif self.state == "down":
-            pass
-        elif self.state == "braking":
-            self.speed -= 0.1
-            if self.speed <= 0:
-                self.speed = 0
-                self.state = "stopped"
-        elif self.state == "starting":
-            self.y = GROUND_LEVEL
-            self.speed += 0.1
-            if self.speed >= MAX_PLANE_SPEED:
-                self.speed = MAX_PLANE_SPEED
-        elif self.state == "rising":
-            self.y -= self.speed * 0.1
-            if self.y <= CRUISING_ALTITUDE:
-                self.y = CRUISING_ALTITUDE
-                self.state = "flying"
-                self.rotation = 0
-            self.speed += 0.1
-            if self.speed >= MAX_PLANE_SPEED:
-                self.speed = MAX_PLANE_SPEED
+def draw_speedometer(plane):
+  
+    pygame.draw.rect(screen, (0, 0, 0), (10, 10, 180, 80))
+    pygame.draw.rect(screen, (255, 255, 255), (10, 10, 180, 80), 2)
 
-plane = Plane(0, y=CRUISING_ALTITUDE)
+    speed_text = HUD_FONT.render(
+        f"Speed: {plane.speed:.1f}", True, (255, 255, 255)
+    )
+    screen.blit(speed_text, (20, 25))
+
+    # Speed bar
+    # Defines parameters for speedometer to be used later
+    bar_width = 100
+    bar_height = 12
+    bar_x = 30
+    bar_y = 45
+    SPEED_BAR_COLOR = (100, 100, 100)
+    # Draws background rectangle for speedometer with predefined parameters
+    pygame.draw.rect(
+            screen, 
+            SPEED_BAR_COLOR,
+            (bar_x, bar_y, bar_width, bar_height),
+    )
+
+    # Creates a fill_width variable used when creating speedometer indicator
+    # Creates an indicator rectangle 
+    # Indicator rectangle's width changes based on fluctuating plane.speed
+    SPEED_INDICATOR_COLOR = (0, 255, 0)
+    fill_width = (plane.speed / MAX_PLANE_SPEED) * bar_width
+    pygame.draw.rect(
+            screen, 
+            SPEED_INDICATOR_COLOR,
+            (bar_x, bar_y, fill_width, bar_height),
+    )
+
+
+def draw_altitude_indicator(plane):
+    Altitude = GROUND_LEVEL - plane.y
+    ALTITUDE_COLOR = (255, 255, 255)
+    ALTITUDE_INDICATOR_POSITION = (20, 60)
+    altitude_text = HUD_FONT.render(
+        f"Altitude: {int(Altitude)}", 
+        True, 
+        ALTITUDE_COLOR
+    )
+    screen.blit(altitude_text, ALTITUDE_INDICATOR_POSITION)
+
+
+# Code below for instructions removed from user_instruction function.
+# Only image of message will be redrawn every frame. 
+INSTRUCTION_COLOR = (255, 52, 25)
+LANDING_INSTRUCTION_POSITION = (20, 200)
+TAKEOFF_INSTRUCTION_POSITION = (20, 230)
+    
+landing_instruction = HUD_FONT.render(
+    (
+        "Raise Nose For Touchdown ---> "
+        "100 <= altitude <= 250 "
+    ),
+        True, INSTRUCTION_COLOR
+)
+
+takeoff_instruction = HUD_FONT.render(
+    (
+        "Takeoff ---> Both tail and nose are on ground "
+        f" AND {TAKEOFF_MIN_SPEED} <= speed <= {TAKEOFF_MAX_SPEED}."
+    ),
+        True, INSTRUCTION_COLOR
+)
+
+def draw_user_instructions():
+    
+    screen.blit(landing_instruction, LANDING_INSTRUCTION_POSITION)
+    screen.blit(takeoff_instruction, TAKEOFF_INSTRUCTION_POSITION)
 
 
 def draw_tree(x, y):
@@ -263,9 +262,18 @@ def draw_tree(x, y):
     pygame.draw.polygon(screen, (0, 128, 0), [(x-30, y-20), (x+30, y-20), (x, y-100)])
 
 
-# When the function draw_cloud is called, four circles are drawn using three defined
-# RGB tuples with their respective centers at a given (x,y) coordinate with a given radius.
+CLOUD_POSITIONS = [
+        (100, 100),
+        (250, 150),
+        (700, 80),
+        (850, 180)
+    ]
+
 def draw_cloud(x, y):
+    """
+    Draw a cloud using four overlapping circles at the 
+    given (x, y) coordinates. 
+    """
     white = (255, 255, 255)
     soft_gray = (120, 120, 120)
     medium_gray = (92, 92, 92)
@@ -281,14 +289,14 @@ def draw_scene():
         screen.fill(SKY_COLOR)
         pygame.draw.rect(screen, GRASS_COLOR, GRASS_RECTANGLE)
         x = -plane.x
-        draw_cloud(100, 100)
-        draw_cloud(350, 150)
-        draw_cloud(700, 80)
-        draw_cloud(850, 180)
+        for cloud_x, cloud_y in CLOUD_POSITIONS:
+            draw_cloud(cloud_x, cloud_y)
         while x < WIDTH:
             draw_tree(x, GRASS_TOP)
             x += TREE_SPACING
-        draw_hud(plane)
+        draw_speedometer(plane)
+        draw_altitude_indicator(plane)
+        draw_user_instructions()
         plane.draw()
         plane.move()
     clock.tick(60)
@@ -304,11 +312,9 @@ while True:
             if event.key == pygame.K_DOWN and plane.state in ("flying", "rising"):
               plane.rotation = -0.2
               plane.state = "descending"
-            # Plane can only raise nose to prepare for landing when
-            # LANDING_MIN_ALTITUDE <= plane.y <= LANDING_MAX_ALTITUDE .
             elif event.key == pygame.K_UP and plane.state == "descending":
                 plane.rotation = 0.2
-                if plane.y < LANDING_MIN_ALTITUDE or plane.y > LANDING_MAX_ALTITUDE:
+                if not LANDING_MIN_ALTITUDE <= plane.y <= LANDING_MAX_ALTITUDE :
                     plane.state = "rising"
                 else:
                     plane.state = "landing"
@@ -317,17 +323,15 @@ while True:
                 plane.state = "down"
             elif event.key == pygame.K_RETURN and plane.state == "down":
                 plane.state = "braking"
-            # Allows plane to transition from "braking", "stopped", "down" state to "starting" state.
             elif event.key == pygame.K_RIGHT and plane.state in ("braking", "stopped", "down"):
                 plane.state = "starting"
-            # Allows plane to transition from "starting" state to "braking" state.
             elif event.key == pygame.K_RETURN and plane.state == "starting":
                 plane.state = "braking"
-            # Take off functionality available during "down" and "braking" state and changed speed constraints.
-            # Plane can take off when TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED
-            elif event.key == pygame.K_UP:
-                  if plane.state in ("starting", "down", "braking"):
-                      if TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED:
-                          plane.rotation = 0.1
-                          plane.state = "rising"
+            elif (
+                event.key == pygame.K_UP
+                and plane.state in ("starting", "down", "braking")
+                and TAKEOFF_MIN_SPEED <= plane.speed <= TAKEOFF_MAX_SPEED
+                 ):
+                plane.rotation = 0.1
+                plane.state = "rising"
     draw_scene()
